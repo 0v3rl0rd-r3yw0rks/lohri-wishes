@@ -145,6 +145,37 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
   background: radial-gradient(ellipse, rgba(106, 53, 29, .18), transparent 68%);
 }
 
+.bonfire-art {
+  position: absolute;
+  z-index: 4;
+  width: 330px;
+  height: 202px;
+  left: 50%;
+  bottom: 23px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.flame-main {
+  transform-origin: 180px 181px;
+  animation: vector-flame 1.25s ease-in-out infinite alternate;
+}
+
+.ember {
+  animation: ember-rise 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes vector-flame {
+  from { transform: scale(.97, 1) skewX(-1deg); }
+  to { transform: scale(1.025, .985) skewX(1deg); }
+}
+
+@keyframes ember-rise {
+  0%, 100% { opacity: .25; transform: translateY(12px); }
+  50% { opacity: 1; transform: translateY(-8px); }
+}
+
 .logs {
   position: absolute;
   z-index: 3;
