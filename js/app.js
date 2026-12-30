@@ -23,8 +23,7 @@
   function shareUrl(name) {
     const url = new URL(window.location.href);
     url.search = "";
-    url.hash = "";
-    url.searchParams.set("name", name);
+    url.hash = "name=" + encodeURIComponent(name);
     return url.toString();
   }
 
@@ -66,8 +65,8 @@
     nameInput.focus();
   });
 
-  const params = new URLSearchParams(window.location.search);
-  const sharedName = cleanName(params.get("name") || "");
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const sharedName = cleanName(hashParams.get("name") || "");
   if (sharedName) {
     setRecipient(sharedName);
     show(wish);
